@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quant-research-framework"
+version = "0.1.0"
+description = "Close-to-close portfolio backtests with next-close execution and auditable costs"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.26,<3"]
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["backtesting", "portfolio", "quantitative-research", "risk"]
+
+[project.scripts]
+qrf = "qrf.__main__:main"
+
+[tool.setuptools]
+packages = ["qrf"]
