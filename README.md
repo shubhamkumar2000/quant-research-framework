@@ -8,7 +8,9 @@ its input window through its fill, then reconstruct the account from the ledger.
 
 ## Run a first experiment
 
-From the repository root, in a virtual environment, run these commands.
+Download and extract the source ZIP from [GitHub Releases](https://github.com/shubhamkumar2000/quant-research-framework/releases)
+or clone this repository. In a virtual environment, run these commands from
+the project root.
 
 ```bash
 python -m pip install .
@@ -102,8 +104,11 @@ It has no brokerage integration or live order execution.
 
 Use the [maintainer guide](docs/maintenance.md) to investigate differences
 between runs. After installing the package, run `python -I tools/check_release.py`
-to check both demo ledgers against independently reconstructed cash and holdings.
-Use the [security policy](SECURITY.md) for sensitive reports.
+to reconstruct both demo portfolios from prices and signed trades. The checker
+compares each session's cash, equity, fees, returns, weights, turnover and
+drawdown with the CSV and verifies all ten metrics in each JSON summary.
+This checks accounting consistency. It does not verify that a strategy chose
+the right trades. Use the [security policy](SECURITY.md) for sensitive reports.
 
 This project is in initial development. Its examples use fictional prices.
 They let researchers and students reproduce timing and cost calculations
