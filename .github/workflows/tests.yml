@@ -1,0 +1,31 @@
+name: Tests
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install .
+      - run: python -m unittest discover -v
+      - run: python -m examples.custom
+      - run: python -m examples.costs
+      - name: Smoke test the installed package outside the source tree
+        working-directory: ${{ runner.temp }}
+        run: qrf --cap 0.35 --out test-report
+      - name: Reconcile the installed CLI's demo ledgers
+        run: python -I tools/check_release.py
